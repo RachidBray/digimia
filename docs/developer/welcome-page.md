@@ -6,14 +6,14 @@ It keeps the admin's type, spacing, and white cards, in Digimia's default colors
 
 ## What it shows
 
-1. **Welcome:** version, a short description, a Quick start guide button (the help center), and `screenshot.png`.
+1. **Welcome:** version, a short description, a Quick start guide button (the quick start article in the help center), and `screenshot.png`.
 2. **Set up your store:** only while Easy Digital Downloads is not active. Offers "Activate" when EDD (free or Pro) is installed, otherwise "Install" (WordPress's own one-click installer, with its nonce). Users without the capability see the text only.
 3. **Digimia Pro:** what Pro adds, or Pro's own details while it is active (see the filter below).
 4. **Quick links:** Site Editor, Store settings (while EDD is active), Documentation, Get support.
 5. **Need something custom?** links to the custom work contact page.
 6. **Enjoying Digimia?** links to the WordPress.org review form.
 
-The addresses are in `welcome_links()`. Documentation and support both go to the help center.
+The addresses are in `welcome_links()`. Documentation goes to the help center's Digimia category, and support to its How to Get Support article. They use the help center's ID-only addresses, so renaming an article or the category doesn't break them.
 
 After the theme is activated, the next admin page shows one notice linking here (a one-time message, then never again). Other plugins' notices appear above the cards (`wp-header-end`).
 

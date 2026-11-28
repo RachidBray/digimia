@@ -22,7 +22,9 @@ const WELCOME_SLUG = 'digimia';
  */
 function welcome_links(): array {
 	return array(
-		'help'    => 'https://support.addictedtoweb.com/hc/en-us',
+		'start'   => 'https://support.addictedtoweb.com/hc/en-us/articles/41215661292178',
+		'docs'    => 'https://support.addictedtoweb.com/hc/en-us/categories/41215609401234',
+		'support' => 'https://support.addictedtoweb.com/hc/en-us/articles/32893689170706',
 		'pro'     => 'https://addictedtoweb.com/downloads/digimia-pro/',
 		'custom'  => 'https://addictedtoweb.com/contact-me/',
 		'review'  => 'https://wordpress.org/support/theme/digimia/reviews/#new-post',
@@ -251,7 +253,7 @@ function render_welcome_page(): void {
 					);
 					?>
 				</p>
-				<p><?php echo welcome_external_link( $links['help'], __( 'Quick start guide', 'digimia' ), 'button button-primary button-hero' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in welcome_external_link(). ?></p>
+				<p><?php echo welcome_external_link( $links['start'], __( 'Quick start guide', 'digimia' ), 'button button-primary button-hero' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in welcome_external_link(). ?></p>
 			</div>
 			<img class="digimia-welcome__screenshot" src="<?php echo esc_url( get_template_directory_uri() . '/screenshot.png' ); ?>" alt="" width="1200" height="900">
 		</section>
@@ -343,13 +345,13 @@ function render_welcome_page(): void {
 				<span class="digimia-welcome__icon"><?php echo welcome_icon( 'file-text' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- sanitized in welcome_icon(). ?></span>
 				<h2><?php esc_html_e( 'Documentation', 'digimia' ); ?></h2>
 				<p><?php esc_html_e( 'Guides for setting up and customizing your store with Digimia.', 'digimia' ); ?></p>
-				<?php echo welcome_external_link( $links['help'], __( 'Read the documentation', 'digimia' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in welcome_external_link(). ?>
+				<?php echo welcome_external_link( $links['docs'], __( 'Read the documentation', 'digimia' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in welcome_external_link(). ?>
 			</li>
 			<li class="digimia-welcome__panel">
 				<span class="digimia-welcome__icon"><?php echo welcome_icon( 'lifebuoy' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- sanitized in welcome_icon(). ?></span>
 				<h2><?php esc_html_e( 'Get support', 'digimia' ); ?></h2>
 				<p><?php esc_html_e( 'Stuck on something? Ask us in the help center.', 'digimia' ); ?></p>
-				<?php echo welcome_external_link( $links['help'], __( 'Contact support', 'digimia' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in welcome_external_link(). ?>
+				<?php echo welcome_external_link( $links['support'], __( 'Contact support', 'digimia' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in welcome_external_link(). ?>
 			</li>
 		</ul>
 

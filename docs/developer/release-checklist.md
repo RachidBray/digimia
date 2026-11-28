@@ -5,7 +5,7 @@ What to do before releasing the free theme on WordPress.org.
 ## Open before the first release
 
 - **Check every external link** once the pages exist:
-  - Welcome page (`welcome_links()` in `inc/admin-welcome.php`): the Pro product page (`https://addictedtoweb.com/downloads/digimia-pro/`), the help center and its Digimia section (`https://support.addictedtoweb.com/hc/en-us`), custom work (`https://addictedtoweb.com/contact-me/`), and the WordPress.org review form (it works once the theme is listed).
+  - Welcome page (`welcome_links()` in `inc/admin-welcome.php`): the Pro product page (`https://addictedtoweb.com/downloads/digimia-pro/`), the help center's quick start article, Digimia category, and How to Get Support article (`https://support.addictedtoweb.com/hc/en-us/…`), custom work (`https://addictedtoweb.com/contact-me/`), and the WordPress.org review form (it works once the theme is listed).
   - Theme header in `style.css` and `readme.txt`: Theme URI (the product page `https://addictedtoweb.com/downloads/digimia-wordpress/`, which WordPress.org reviewers open) and Author URI.
   - Add a "Preview demo" link to the welcome page once the demo is public.
 
