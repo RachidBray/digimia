@@ -98,3 +98,17 @@
 	--edd-featured-badge-bg: var(--wp--preset--color--primary);
 	--edd-featured-badge-color: var(--wp--preset--color--base);
 }
+
+// An empty product grid (inc/edd.php `edd_downloads_empty()`): the message
+// takes the grid's place, with room above and below.
+.digimia-downloads-empty {
+	padding-block: var(--wp--preset--spacing--x-large);
+
+	> p {
+		margin-block: 0;
+	}
+
+	> p + p {
+		margin-top: var(--wp--preset--spacing--small);
+	}
+}

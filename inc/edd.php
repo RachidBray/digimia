@@ -14,12 +14,20 @@ namespace Digimia;
 /**
  * Get the URL of a store page configured in EDD settings.
  *
+ * EDD's setup creates no login page and sets no login redirect page, so on a
+ * new store those two fall back to the Order History page, which shows the
+ * sign-in form to visitors (`edd_order_history_sign_in()`).
+ *
  * @param string $option   EDD page option, e.g. `purchase_page` or `purchase_history_page`.
  * @param string $fallback Path relative to the home URL when EDD or the page is missing.
  */
 function edd_page_url( string $option, string $fallback = '/' ): string {
 	if ( function_exists( 'edd_get_option' ) ) {
 		$page_id = (int) edd_get_option( $option, 0 );
+
+		if ( ! $page_id && in_array( $option, array( 'login_page', 'login_redirect_page' ), true ) ) {
+			$page_id = (int) edd_get_option( 'purchase_history_page', 0 );
+		}
 
 		if ( $page_id > 0 ) {
 			$url = get_permalink( $page_id );
@@ -475,7 +483,8 @@ add_filter( 'render_block_edd/receipt', __NAMESPACE__ . '\edd_receipt_heading_le
  * The header patterns place an icon-only Button with the
  * `digimia-account-link` class before the mini cart. Its saved link is the
  * Account page; for visitors who are not signed in it points to the EDD login
- * page instead, with a matching label for screen readers.
+ * page instead (Order History when the store has none), with a matching label
+ * for screen readers.
  *
  * @param string               $content Rendered block.
  * @param array<string, mixed> $block   Parsed block.
@@ -502,6 +511,59 @@ function edd_header_account_link( string $content, array $block ): string {
 	);
 }
 add_filter( 'render_block_core/button', __NAMESPACE__ . '\edd_header_account_link', 20, 2 );
+
+/**
+ * Order History for visitors: EDD's block prints nothing when nobody is
+ * signed in, which leaves an empty page. Show EDD's sign-in form there
+ * instead, returning to the same page.
+ *
+ * @param string $content Rendered block.
+ * @return string
+ */
+function edd_order_history_sign_in( string $content ): string {
+	if ( '' !== trim( $content ) || is_user_logged_in() ) {
+		return $content;
+	}
+
+	return render_block(
+		array(
+			'blockName'    => 'edd/login',
+			'attrs'        => array( 'current' => true ),
+			'innerBlocks'  => array(),
+			'innerHTML'    => '',
+			'innerContent' => array(),
+		)
+	);
+}
+add_filter( 'render_block_edd/order-history', __NAMESPACE__ . '\edd_order_history_sign_in' );
+
+/**
+ * An empty product grid: EDD returns "No Downloads found." as bare text,
+ * which the page layout can't place, so it sits against the screen's edge.
+ * Show a message in the page's column instead, and a link to add a product
+ * for people who can.
+ *
+ * @param string $content Rendered block.
+ * @return string
+ */
+function edd_downloads_empty( string $content ): string {
+	if ( '' === trim( $content ) || false !== strpos( $content, '<' ) ) {
+		return $content;
+	}
+
+	$html = '<p class="has-text-align-center has-main-accent-color has-text-color">' . esc_html__( 'New products are on their way. Check back soon.', 'digimia' ) . '</p>';
+
+	if ( current_user_can( 'edit_products' ) ) { // phpcs:ignore WordPress.WP.Capabilities.Unknown -- EDD's capability for adding products.
+		$html .= sprintf(
+			'<p class="has-text-align-center"><a href="%1$s">%2$s</a></p>',
+			esc_url( admin_url( 'post-new.php?post_type=download' ) ),
+			esc_html__( 'Add a product', 'digimia' )
+		);
+	}
+
+	return '<div class="digimia-downloads-empty">' . $html . '</div>';
+}
+add_filter( 'render_block_edd/downloads', __NAMESPACE__ . '\edd_downloads_empty', 20 );
 
 /**
  * Name the store templates in the Site Editor. WordPress names only the

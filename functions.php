@@ -15,6 +15,7 @@ require_once get_template_directory() . '/inc/blocks.php';
 require_once get_template_directory() . '/inc/icons.php';
 require_once get_template_directory() . '/inc/extensions/button-icon.php';
 require_once get_template_directory() . '/inc/edd.php';
+require_once get_template_directory() . '/inc/navigation.php';
 require_once get_template_directory() . '/inc/edd-product.php';
 require_once get_template_directory() . '/inc/edd-reviews.php';
 require_once get_template_directory() . '/inc/edd-account.php';

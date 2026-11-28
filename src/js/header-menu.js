@@ -32,9 +32,10 @@
 		// Show the full menu, measure, and settle before the next paint.
 		nav.dataset.digimiaMenu = 'fits';
 
-		const items = [ ...nav.querySelectorAll( '.wp-block-navigation__container > li' ) ];
+		// A Page List block nests its items in its own list.
+		const items = [ ...nav.querySelectorAll( '.wp-block-navigation__container > li, .wp-block-navigation__container > .wp-block-page-list > li' ) ];
 		const first = items[ 0 ]?.getBoundingClientRect();
-		const oneLine = first && items.every( ( item ) => item.getBoundingClientRect().top < first.bottom );
+		const oneLine = ! first || items.every( ( item ) => item.getBoundingClientRect().top < first.bottom );
 
 		nav.dataset.digimiaMenu = oneLine ? 'fits' : 'button';
 	}

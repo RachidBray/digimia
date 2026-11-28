@@ -17,7 +17,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"align":"center","textColor":"main-accent","fontSize":"lead"} -->
-<p class="has-text-align-center has-main-accent-color has-text-color has-lead-font-size"><?php esc_html_e( 'A useful collection of digital goods from independent designers and small studios.', 'digimia' ); ?></p>
+<p class="has-text-align-center has-main-accent-color has-text-color has-lead-font-size"><?php esc_html_e( 'Every product in the store, newest first.', 'digimia' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
