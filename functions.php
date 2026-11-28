@@ -45,19 +45,14 @@ add_action( 'wp_enqueue_scripts', __NAMESPACE__ . '\enqueue_styles' );
 /**
  * Prevent FOUC (Flash of Unstyled Content) for dark/light mode.
  *
- * This inline script runs before anything renders, reading the user's
- * preference from localStorage or prefers-color-scheme, then applying
- * the data-theme attribute immediately on <html>.
+ * This inline script runs before anything renders and sets the data-theme
+ * attribute on <html>: light, or dark when the visitor picked it with the
+ * toggle (saved in localStorage by assets/js/theme-toggle.js).
  */
 function theme_mode_inline_script() {
 	?>
 	<script>
-	(function(){
-		var s=localStorage.getItem('digimia-theme');
-		if(s==='dark'||s==='light'){document.documentElement.setAttribute('data-theme',s);return;}
-		if(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches){document.documentElement.setAttribute('data-theme','dark');}
-		else{document.documentElement.setAttribute('data-theme','light');}
-	})();
+	document.documentElement.setAttribute('data-theme',localStorage.getItem('digimia-mode')==='dark'?'dark':'light');
 	</script>
 	<?php
 }
