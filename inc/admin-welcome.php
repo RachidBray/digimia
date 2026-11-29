@@ -3,7 +3,7 @@
  * Welcome page (Appearance → Digimia).
  *
  * Points a new site owner to Easy Digital Downloads, the Site Editor, the
- * documentation, support, and Digimia Pro. It holds no settings: design
+ * demo, the documentation, support, and Digimia Pro. It holds no settings: design
  * choices live in the Site Editor. Digimia Pro replaces the Pro box through
  * the `digimia_welcome_pro` filter. Styles come from src/scss/admin/welcome.scss
  * and load on this page only.
@@ -23,6 +23,7 @@ const WELCOME_SLUG = 'digimia';
 function welcome_links(): array {
 	return array(
 		'start'   => 'https://support.addictedtoweb.com/hc/en-us/articles/41215661292178',
+		'demo'    => 'https://digimia-demo.addictedtoweb.com/',
 		'docs'    => 'https://support.addictedtoweb.com/hc/en-us/categories/41215609401234',
 		'support' => 'https://support.addictedtoweb.com/hc/en-us/articles/32893689170706',
 		'pro'     => 'https://addictedtoweb.com/downloads/digimia-pro/',
@@ -253,7 +254,12 @@ function render_welcome_page(): void {
 					);
 					?>
 				</p>
-				<p><?php echo welcome_external_link( $links['start'], __( 'Quick start guide', 'digimia' ), 'button button-primary button-hero' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in welcome_external_link(). ?></p>
+				<div class="digimia-welcome__buttons">
+					<?php
+					echo welcome_external_link( $links['start'], __( 'Quick start guide', 'digimia' ), 'button button-primary button-hero' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in welcome_external_link().
+					echo welcome_external_link( $links['demo'], __( 'View the demo', 'digimia' ), 'button button-hero' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in welcome_external_link().
+					?>
+				</div>
 			</div>
 			<img class="digimia-welcome__screenshot" src="<?php echo esc_url( get_template_directory_uri() . '/screenshot.png' ); ?>" alt="" width="1200" height="900">
 		</section>

@@ -6,7 +6,7 @@ It keeps the admin's type, spacing, and white cards, in Digimia's default colors
 
 ## What it shows
 
-1. **Welcome:** version, a short description, a Quick start guide button (the quick start article in the help center), and `screenshot.png`.
+1. **Welcome:** version, a short description, a Quick start guide button (the quick start article in the help center), a View the demo button (the demo site, `https://digimia-demo.addictedtoweb.com/`), and `screenshot.png`.
 2. **Set up your store:** only while Easy Digital Downloads is not active. Offers "Activate" when EDD (free or Pro) is installed, otherwise "Install" (WordPress's own one-click installer, with its nonce). Users without the capability see the text only.
 3. **Digimia Pro:** what Pro adds, or Pro's own details while it is active (see the filter below).
 4. **Quick links:** Site Editor, Store settings (while EDD is active), Documentation, Get support.
