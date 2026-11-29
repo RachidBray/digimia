@@ -154,7 +154,7 @@ function welcome_pro_box(): array {
 		'features'    => array(
 			array(
 				'icon'  => 'storefront',
-				'title' => __( 'Five more home pages', 'digimia' ),
+				'title' => __( 'More home pages', 'digimia' ),
 				'text'  => __( 'Software, plugin shop, courses, books, and fitness homes, each with sections made for it.', 'digimia' ),
 			),
 			array(
@@ -165,11 +165,11 @@ function welcome_pro_box(): array {
 			array(
 				'icon'  => 'layout',
 				'title' => __( 'More layouts', 'digimia' ),
-				'text'  => __( 'Three more product layouts, more headers and footers, and five phone menu designs.', 'digimia' ),
+				'text'  => __( 'Product layouts, headers, footers, and phone menu designs.', 'digimia' ),
 			),
 			array(
 				'icon'  => 'squares-four',
-				'title' => __( '140 more patterns', 'digimia' ),
+				'title' => __( 'The full pattern library', 'digimia' ),
 				'text'  => __( 'Heroes, features, pricing tables, reviews, and calls to action for every kind of page.', 'digimia' ),
 			),
 		),
@@ -179,7 +179,7 @@ function welcome_pro_box(): array {
 			'external' => true,
 		),
 		'secondary'   => array(),
-		'note'        => __( 'Also: styling for paid EDD extensions and one-click demo import.', 'digimia' ),
+		'note'        => __( 'Also: styling for paid EDD extensions.', 'digimia' ),
 	);
 
 	/**
