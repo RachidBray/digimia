@@ -19,6 +19,6 @@ What to do before releasing the free theme on WordPress.org.
 - **Translations:** `wp i18n make-pot` runs without warnings for the theme (`digimia`).
 - **Visual check:** `yarn test:visual` with Pro active matches the baseline, and the free pages match it with Pro switched off (see `visual-regression.md`).
 - **Image credits:** every photo in `patterns/images/` is credited in `readme.txt`, with no credit left for a file that moved or was removed.
-- **Theme zip** (`git archive`): leaves out `tests/` and `docs/` (`.gitattributes`).
-- **Version and changelog:** raise `Version` in `style.css`, and add a `= <version> =` entry to the changelog in `readme.txt`.
+- **Theme zip** (`yarn dist`, which runs `tools/dist.sh`): it stops if `style.css` and `package.json` give different versions or `readme.txt` has no changelog entry for the version, warns about uncommitted changes and a missing `v<version>` tag, then builds `digimia.zip` from the last commit with `git archive`, which leaves out `tests/`, `docs/`, and `tools/` (`.gitattributes`).
+- **Version and changelog:** raise `Version` in `style.css` and `version` in `package.json`, and add a `= <version> =` entry to the changelog in `readme.txt` with the changes as you make them.
 - **GitHub release:** after merging into `main`, tag the commit (`git tag v<version>`, then `git push origin v<version>`). The tag starts `.github/workflows/create-release.yml`, which publishes the theme zip; a push to `main` alone publishes nothing.

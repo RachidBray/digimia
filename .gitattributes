@@ -19,5 +19,6 @@
 /docs export-ignore
 /phpcs.xml.dist export-ignore
 /tests export-ignore
+/tools export-ignore
 /yarn.lock export-ignore
 *.map export-ignore

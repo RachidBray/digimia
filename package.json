@@ -7,7 +7,7 @@
 		"build": "yarn icons:optimize && webpack --mode production",
 		"build:dev": "webpack --mode development",
 		"translate:patterns": "node theme-utils.mjs escape-patterns --text-domain=digimia",
-		"dist": "git archive --format=zip --prefix=digimia/ -o digimia.zip HEAD",
+		"dist": "sh tools/dist.sh",
 		"icons:add": "node icons.mjs add",
 		"icons:optimize": "node icons.mjs optimize",
 		"icons:list": "node icons.mjs list",
