@@ -63,3 +63,33 @@ a.more-link {
 	width: auto;
 	opacity: 0.72;
 }
+/* Default page template (pattern `template-page-centered`): the title and
+   text sit in the reading column, and the page content spans the screen, so
+   a page design's full-width sections reach the edges and its wide ones
+   take the wide size. The spacing lives here rather than in the blocks so it
+   can follow the content: a page that ends with a full-width section meets
+   the footer, and a page without a title or featured image doesn't open with
+   an empty band. */
+.digimia-page-header {
+	padding-top: var(--wp--preset--spacing--xx-large);
+	padding-bottom: var(--wp--preset--spacing--x-large);
+
+	&:not(:has(> *)) {
+		display: none;
+	}
+}
+
+.digimia-page-content {
+	padding-bottom: var(--wp--preset--spacing--xx-large);
+
+	&:has(> .alignfull:last-child) {
+		padding-bottom: 0;
+	}
+}
+
+// No title and text first: give the text the room the header would have.
+// A page that opens with a full-width section starts right under the header.
+// (A sibling selector: browsers drop a :has() inside another :has().)
+.digimia-page-header:not(:has(> *)) + .digimia-page-content:not(:has(> .alignfull:first-child)) {
+	padding-top: var(--wp--preset--spacing--xx-large);
+}
